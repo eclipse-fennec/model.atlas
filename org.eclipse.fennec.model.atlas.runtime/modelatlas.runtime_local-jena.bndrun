@@ -34,6 +34,7 @@
 # snapshots (cnf/central.mvn).
 -runbundles.local: \
 	org.eclipse.fennec.event.atlas.mapping,\
+	io.cloudevents.model,\
 	org.eclipse.fennec.compliance.report.model,\
 	org.eclipse.fennec.compliance.context.model,\
 	org.eclipse.fennec.compliance.corpus.model,\

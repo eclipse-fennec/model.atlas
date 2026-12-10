@@ -29,6 +29,7 @@
 # deleting the line.
 -runbundles.docker.jena: \
 	org.eclipse.fennec.event.atlas.mapping,\
+	io.cloudevents.model,\
 	org.eclipse.fennec.gdpr.action,\
 	org.eclipse.fennec.gdpr.check,\
 	org.eclipse.fennec.ai.apis.meta.model,\

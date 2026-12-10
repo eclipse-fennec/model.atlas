@@ -46,6 +46,7 @@
 # report registry, and this image has both.
 -runbundles.docker.file: \
 	org.eclipse.fennec.event.atlas.mapping,\
+	io.cloudevents.model,\
 	org.eclipse.fennec.model.atlas.runtime.config.docker.file,\
 	org.eclipse.fennec.compliance.report.model,\
 	org.eclipse.fennec.compliance.context.model,\
