@@ -46,7 +46,7 @@ Private-Package: org.eclipse.fennec.model.atlas.gdpr.history.tests
 	org.eclipse.fennec.model.atlas.management.file,\
 	org.eclipse.fennec.model.atlas.management.lucene
 
-Bundle-Version: 1.0.0.SNAPSHOT
+Bundle-Version: ${base-version}.SNAPSHOT
 
 # Do not publish this bundle to Maven Central; local install only
 -maven-release: local

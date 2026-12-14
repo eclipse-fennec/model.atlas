@@ -43,4 +43,4 @@ Bundle-Description: What every static compliance analyser needs and none of them
 javac.source: 21
 javac.target: 21
 
-Bundle-Version: 1.0.0.SNAPSHOT
+Bundle-Version: ${base-version}.SNAPSHOT

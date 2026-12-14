@@ -56,4 +56,4 @@ Bundle-Description: Derives a GDPR report for a compiled QVT-O transformation fr
 javac.source: 21
 javac.target: 21
 
-Bundle-Version: 1.0.0.SNAPSHOT
+Bundle-Version: ${base-version}.SNAPSHOT
