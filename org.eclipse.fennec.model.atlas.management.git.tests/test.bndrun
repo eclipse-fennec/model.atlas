@@ -40,9 +40,9 @@
 	org.eclipse.emf.ecore;version='[2.43.0,2.43.1)',\
 	org.eclipse.emf.ecore.xmi;version='[2.41.0,2.41.1)',\
 	org.eclipse.fennec.emf.osgi.component;version='[1.1.0,1.1.1)',\
-	org.eclipse.fennec.git.github.webhook.model;version='[1.0.0,1.0.1)',\
-	org.eclipse.fennec.git.webhook.model;version='[1.0.0,1.0.1)',\
-	org.eclipse.fennec.jgit;version='[1.0.0,1.0.1)',\
+	org.eclipse.fennec.git.github.webhook.model;version='[0.1.0,0.1.1)',\
+	org.eclipse.fennec.git.webhook.model;version='[0.1.0,0.1.1)',\
+	org.eclipse.fennec.jgit;version='[0.1.0,0.1.1)',\
 	org.eclipse.fennec.model.atlas.action.api;version=snapshot,\
 	org.eclipse.fennec.model.atlas.config.check;version=snapshot,\
 	org.eclipse.fennec.model.atlas.emf.common;version=snapshot,\

@@ -142,26 +142,26 @@ slf4j.runpath:  \
 	org.eclipse.fennec.emf.osgi.eobject.registry;version='[1.1.0,1.1.1)';startlevel=1051,\
 	org.eclipse.fennec.emf.osgi.eobject.registry.metadata;version='[1.1.0,1.1.1)';startlevel=1052,\
 	org.eclipse.fennec.emf.osgi.metadata;version='[1.1.0,1.1.1)';startlevel=1053,\
-	org.eclipse.fennec.emf.util.documentation.generators.apis;version='[1.0.0,1.0.1)';startlevel=1054,\
-	org.eclipse.fennec.emf.util.documentation.generators.html;version='[1.0.0,1.0.1)';startlevel=1055,\
-	org.eclipse.fennec.emf.util.documentation.generators.html.component;version='[1.0.0,1.0.1)';startlevel=1056,\
-	org.eclipse.fennec.emf.util.documentation.generators.markdown;version='[1.0.0,1.0.1)';startlevel=1057,\
-	org.eclipse.fennec.emf.util.documentation.generators.markdown.component;version='[1.0.0,1.0.1)';startlevel=1058,\
-	org.eclipse.fennec.emf.util.documentation.generators.mermaid;version='[1.0.0,1.0.1)';startlevel=1059,\
-	org.eclipse.fennec.emf.util.documentation.generators.plantuml;version='[1.0.0,1.0.1)';startlevel=1060,\
-	org.eclipse.fennec.m2x.ocl.api;version='[0.1.1,0.1.2)';startlevel=1061,\
-	org.eclipse.fennec.m2x.ocl.engine;version='[0.1.1,0.1.2)';startlevel=1062,\
-	org.eclipse.fennec.m2x.ocl.model;version='[0.1.1,0.1.2)';startlevel=1063,\
-	org.eclipse.fennec.m2x.ocl.parser;version='[0.1.1,0.1.2)';startlevel=1064,\
-	org.eclipse.fennec.m2x.qvt.model;version='[0.1.1,0.1.2)';startlevel=1065,\
-	org.eclipse.fennec.m2x.qvtd.api;version='[0.1.1,0.1.2)';startlevel=1066,\
-	org.eclipse.fennec.m2x.qvtd.model;version='[0.1.1,0.1.2)';startlevel=1067,\
-	org.eclipse.fennec.m2x.qvto.api;version='[0.1.1,0.1.2)';startlevel=1068,\
-	org.eclipse.fennec.m2x.qvto.engine;version='[0.1.1,0.1.2)';startlevel=1069,\
-	org.eclipse.fennec.m2x.qvto.model;version='[0.1.1,0.1.2)';startlevel=1070,\
-	org.eclipse.fennec.m2x.qvto.parser;version='[0.1.1,0.1.2)';startlevel=1071,\
-	org.eclipse.fennec.m2x.unit;version='[0.1.1,0.1.2)';startlevel=1072,\
-	org.eclipse.fennec.m2x.unit.osgi;version='[0.1.1,0.1.2)';startlevel=1073,\
+	org.eclipse.fennec.emf.util.documentation.generators.apis;version='[0.1.0,0.1.1)';startlevel=1054,\
+	org.eclipse.fennec.emf.util.documentation.generators.html;version='[0.1.0,0.1.1)';startlevel=1055,\
+	org.eclipse.fennec.emf.util.documentation.generators.html.component;version='[0.1.0,0.1.1)';startlevel=1056,\
+	org.eclipse.fennec.emf.util.documentation.generators.markdown;version='[0.1.0,0.1.1)';startlevel=1057,\
+	org.eclipse.fennec.emf.util.documentation.generators.markdown.component;version='[0.1.0,0.1.1)';startlevel=1058,\
+	org.eclipse.fennec.emf.util.documentation.generators.mermaid;version='[0.1.0,0.1.1)';startlevel=1059,\
+	org.eclipse.fennec.emf.util.documentation.generators.plantuml;version='[0.1.0,0.1.1)';startlevel=1060,\
+	org.eclipse.fennec.m2x.ocl.api;version='[0.1.0,0.1.1)';startlevel=1061,\
+	org.eclipse.fennec.m2x.ocl.engine;version='[0.1.0,0.1.1)';startlevel=1062,\
+	org.eclipse.fennec.m2x.ocl.model;version='[0.1.0,0.1.1)';startlevel=1063,\
+	org.eclipse.fennec.m2x.ocl.parser;version='[0.1.0,0.1.1)';startlevel=1064,\
+	org.eclipse.fennec.m2x.qvt.model;version='[0.1.0,0.1.1)';startlevel=1065,\
+	org.eclipse.fennec.m2x.qvtd.api;version='[0.1.0,0.1.1)';startlevel=1066,\
+	org.eclipse.fennec.m2x.qvtd.model;version='[0.1.0,0.1.1)';startlevel=1067,\
+	org.eclipse.fennec.m2x.qvto.api;version='[0.1.0,0.1.1)';startlevel=1068,\
+	org.eclipse.fennec.m2x.qvto.engine;version='[0.1.0,0.1.1)';startlevel=1069,\
+	org.eclipse.fennec.m2x.qvto.model;version='[0.1.0,0.1.1)';startlevel=1070,\
+	org.eclipse.fennec.m2x.qvto.parser;version='[0.1.0,0.1.1)';startlevel=1071,\
+	org.eclipse.fennec.m2x.unit;version='[0.1.0,0.1.1)';startlevel=1072,\
+	org.eclipse.fennec.m2x.unit.osgi;version='[0.1.0,0.1.1)';startlevel=1073,\
 	org.eclipse.fennec.model.atlas.action.api;version=snapshot;startlevel=1074,\
 	org.eclipse.fennec.model.atlas.bootstrap;version=snapshot;startlevel=1075,\
 	org.eclipse.fennec.model.atlas.config.check;version=snapshot;startlevel=1076,\
