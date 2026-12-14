@@ -196,13 +196,13 @@ org.geckoprojects.emf:org.gecko.emf.osgi.example.model.basic:6.3.1
 #Database
 com.h2database:h2:2.3.232
 
-org.eclipse.fennec.event.atlas:org.eclipse.fennec.event.atlas.mapping:1.0.0-SNAPSHOT
+org.eclipse.fennec.event.atlas:org.eclipse.fennec.event.atlas.mapping:0.1.0-SNAPSHOT
 # imported by event.atlas.mapping
 org.eclipse.fennec.models:io.cloudevents.model:1.0.2-SNAPSHOT
 
 
 # DCAT.Atlas client (replaces the hand-placed jars formerly in cnf/local)
-org.eclipse.fennec.dcat:org.eclipse.fennec.dcat.atlas.dcatap.de.model:1.0.0-SNAPSHOT
+org.eclipse.fennec.dcat:org.eclipse.fennec.dcat.atlas.dcatap.de.model:0.1.0-SNAPSHOT
 org.eclipse.fennec.dcat:org.eclipse.fennec.dcat.atlas.client.api:0.1.0-SNAPSHOT
 org.eclipse.fennec.dcat:org.eclipse.fennec.dcat.atlas.client.impl:0.1.0-SNAPSHOT
 org.eclipse.fennec.dcat:org.eclipse.fennec.dcat.atlas.client.osgi:0.1.0-SNAPSHOT

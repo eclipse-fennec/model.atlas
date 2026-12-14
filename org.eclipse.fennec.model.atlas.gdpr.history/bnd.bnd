@@ -41,4 +41,4 @@ Bundle-Description: Turns the compliance reviews stored for one subject into a s
 
 -privatepackage: org.eclipse.fennec.model.atlas.gdpr.history
 
-Bundle-Version: 1.0.0.SNAPSHOT
+Bundle-Version: ${base-version}.SNAPSHOT

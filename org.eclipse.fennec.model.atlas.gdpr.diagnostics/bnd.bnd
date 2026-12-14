@@ -41,4 +41,4 @@ Bundle-Description: Writes the findings of a GDPR review onto the metadata of th
 
 -privatepackage: org.eclipse.fennec.model.atlas.gdpr.diagnostics
 
-Bundle-Version: 1.0.0.SNAPSHOT
+Bundle-Version: ${base-version}.SNAPSHOT

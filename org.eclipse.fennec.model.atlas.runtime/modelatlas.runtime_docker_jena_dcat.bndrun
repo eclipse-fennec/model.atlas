@@ -72,16 +72,16 @@
 	org.eclipse.fennec.codec.ods;version='[0.1.0,0.1.1)';startlevel=1050,\
 	org.eclipse.fennec.codec.rest;version='[0.1.0,0.1.1)';startlevel=1051,\
 	org.eclipse.fennec.codec.tabular;version='[0.1.0,0.1.1)';startlevel=1052,\
-	org.eclipse.fennec.codec.tabular.model;version='[1.0.0,1.0.1)';startlevel=1053,\
-	org.eclipse.fennec.compliance.context.model;version='[1.0.0,1.0.1)';startlevel=1054,\
-	org.eclipse.fennec.compliance.corpus.model;version='[1.0.0,1.0.1)';startlevel=1055,\
-	org.eclipse.fennec.compliance.inventory.model;version='[1.0.0,1.0.1)';startlevel=1056,\
-	org.eclipse.fennec.compliance.report.history.model;version='[1.0.0,1.0.1)';startlevel=1057,\
-	org.eclipse.fennec.compliance.report.model;version='[1.0.0,1.0.1)';startlevel=1058,\
+	org.eclipse.fennec.codec.tabular.model;version='[0.1.0,0.1.1)';startlevel=1053,\
+	org.eclipse.fennec.compliance.context.model;version='[0.1.0,0.1.1)';startlevel=1054,\
+	org.eclipse.fennec.compliance.corpus.model;version='[0.1.0,0.1.1)';startlevel=1055,\
+	org.eclipse.fennec.compliance.inventory.model;version='[0.1.0,0.1.1)';startlevel=1056,\
+	org.eclipse.fennec.compliance.report.history.model;version='[0.1.0,0.1.1)';startlevel=1057,\
+	org.eclipse.fennec.compliance.report.model;version='[0.1.0,0.1.1)';startlevel=1058,\
 	org.eclipse.fennec.dcat.atlas.client.api;version='[0.1.0,0.1.1)';startlevel=1059,\
 	org.eclipse.fennec.dcat.atlas.client.impl;version='[0.1.0,0.1.1)';startlevel=1060,\
 	org.eclipse.fennec.dcat.atlas.client.osgi;version='[0.1.0,0.1.1)';startlevel=1061,\
-	org.eclipse.fennec.dcat.atlas.dcatap.de.model;version='[1.0.0,1.0.1)';startlevel=1062,\
+	org.eclipse.fennec.dcat.atlas.dcatap.de.model;version='[0.1.0,0.1.1)';startlevel=1062,\
 	org.eclipse.fennec.emf.osgi.component;version='[1.1.0,1.1.1)';startlevel=1063,\
 	org.eclipse.fennec.emf.osgi.eobject.registry;version='[1.1.0,1.1.1)';startlevel=1064,\
 	org.eclipse.fennec.emf.osgi.eobject.registry.metadata;version='[1.1.0,1.1.1)';startlevel=1065,\
