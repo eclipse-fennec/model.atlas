@@ -46,7 +46,11 @@ import org.osgi.service.component.annotations.ReferencePolicyOption;
  * The {@link RegistryReader} on top of the workflow's scope services and the package search
  * index (issue #386).
  */
-@Component(service = RegistryReader.class)
+@Component(service = RegistryReader.class, property = {
+		RemoteExport.EXPORTED_INTERFACES,
+		RemoteExport.EXPORTED_CONFIGS,
+		RemoteExport.PROVIDER_NAME,
+		RemoteExport.CONTRACT_VERSION })
 public class RegistryReaderImpl implements RegistryReader {
 
 	private final ScopeLookup lookup = new ScopeLookup();
