@@ -77,7 +77,12 @@ import org.osgi.util.promise.Promise;
  * kept message for message so that clients see no difference.
  * </p>
  */
-@Component(service = RegistryWriter.class)
+@Component(service = RegistryWriter.class, property = {
+		RemoteExport.EXPORTED_INTERFACES,
+		RemoteExport.EXPORTED_CONFIGS,
+		RemoteExport.EXPORTED_INTENTS_BEARER,
+		RemoteExport.PROVIDER_NAME,
+		RemoteExport.CONTRACT_VERSION })
 public class RegistryWriterImpl implements RegistryWriter {
 
 	private static final Logger LOGGER = Logger.getLogger(RegistryWriterImpl.class.getName());
