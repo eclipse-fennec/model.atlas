@@ -1,5 +1,847 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<repository xmlns="http://www.osgi.org/xmlns/repository/v1.0.0" name="Local" increment="1783338457708">
+<repository xmlns="http://www.osgi.org/xmlns/repository/v1.0.0" name="Local" increment="1798393977155">
+  <resource>
+    <capability namespace="osgi.identity">
+      <attribute name="license" value="Eclipse Public License - v 2.0;link=&quot;https://www.eclipse.org/legal/epl-2.0/&quot;"/>
+      <attribute name="copyright" value="Copyright (c) Contributors to the Eclipse Foundation."/>
+      <attribute name="osgi.identity" value="org.eclipse.osgi-technology.opentelemetry.core.sender.http"/>
+      <attribute name="documentation" value="https://github.com/eclipse-osgi-technology/opentelemetry/org.eclipse.osgi-technology.opentelemetry.core/org.eclipse.osgi-technology.opentelemetry.core.sender.http"/>
+      <attribute name="description" value="OpenTelemetry OTLP/HTTP exporter for OSGi"/>
+      <attribute name="type" value="osgi.bundle"/>
+      <attribute name="version" value="0.1.0.SNAPSHOT" type="Version"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.core.sender.http"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="org.eclipse.osgi.technology.opentelemetry.core.sender.http.api"/>
+      <attribute name="version" value="0.0.1" type="Version"/>
+      <attribute name="bnd.hashes" value="1581691183,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.bundle">
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.bundle" value="org.eclipse.osgi-technology.opentelemetry.core.sender.http"/>
+    </capability>
+    <capability namespace="osgi.wiring.host">
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.host" value="org.eclipse.osgi-technology.opentelemetry.core.sender.http"/>
+    </capability>
+    <capability namespace="osgi.content">
+      <attribute name="size" value="17154" type="Long"/>
+      <attribute name="mime" value="application/vnd.osgi.bundle"/>
+      <attribute name="url" value="org.eclipse.osgi-technology.opentelemetry.core.sender.http/org.eclipse.osgi-technology.opentelemetry.core.sender.http-0.1.0.jar"/>
+      <attribute name="osgi.content" value="D743973922344D67270C9EB9963D29AC9F037D7965D2BF4B33FBB8A1C0E02CFC"/>
+    </capability>
+    <capability namespace="osgi.service">
+      <directive name="uses" value="io.opentelemetry.api"/>
+      <attribute name="objectClass" value="io.opentelemetry.api.OpenTelemetry" type="List&lt;String&gt;"/>
+    </capability>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.api)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.exporter.otlp.http.logs)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.exporter.otlp.http.logs"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.exporter.otlp.http.metrics)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.exporter.otlp.http.metrics"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.exporter.otlp.http.trace)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.exporter.otlp.http.trace"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.logs)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.logs"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.logs.export)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.logs.export"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.metrics)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.metrics"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.metrics.export)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.metrics.export"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.resources)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.resources"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.trace)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.trace"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.trace.export)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.trace.export"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang)"/>
+      <attribute name="osgi.wiring.package" value="java.lang"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang.annotation)"/>
+      <attribute name="osgi.wiring.package" value="java.lang.annotation"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang.invoke)"/>
+      <attribute name="osgi.wiring.package" value="java.lang.invoke"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.time)"/>
+      <attribute name="osgi.wiring.package" value="java.time"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util)"/>
+      <attribute name="osgi.wiring.package" value="java.util"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.function)"/>
+      <attribute name="osgi.wiring.package" value="java.util.function"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.logging)"/>
+      <attribute name="osgi.wiring.package" value="java.util.logging"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=org.eclipse.osgi.technology.opentelemetry.core.commons)(version&gt;=0.0.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="org.eclipse.osgi.technology.opentelemetry.core.commons"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=org.osgi.framework)(version&gt;=1.10.0)(!(version&gt;=2.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="org.osgi.framework"/>
+    </requirement>
+    <requirement namespace="osgi.ee">
+      <directive name="filter" value="(&amp;(osgi.ee=JavaSE)(version=21))"/>
+    </requirement>
+    <requirement namespace="osgi.extender">
+      <directive name="filter" value="(&amp;(osgi.extender=osgi.component)(version&gt;=1.5.0)(!(version&gt;=2.0.0)))"/>
+    </requirement>
+  </resource>
+  <resource>
+    <capability namespace="osgi.identity">
+      <attribute name="license" value="Eclipse Public License - v 2.0;link=&quot;https://www.eclipse.org/legal/epl-2.0/&quot;"/>
+      <attribute name="copyright" value="Copyright (c) Contributors to the Eclipse Foundation."/>
+      <attribute name="osgi.identity" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="documentation" value="https://github.com/eclipse-osgi-technology/opentelemetry/org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="description" value="Repackaged OpenTelemetry libraries as OSGi bundle"/>
+      <attribute name="type" value="osgi.bundle"/>
+      <attribute name="version" value="0.1.0.SNAPSHOT" type="Version"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.logs,io.opentelemetry.api.metrics,io.opentelemetry.api.trace,io.opentelemetry.context.propagation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="978522094,1995175947,-186333812,1407565935,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.context,javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.baggage"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="505651501,1308754812,1321016096,1065396315,152104304,-1395199694,-1044676991,1895597947,84668286,-300651472,784669567,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.context,io.opentelemetry.context.propagation,javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.baggage.propagation"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-1397032746,1816284,80204913,-1911543745,-583679816,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.common"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-1995788778,-2104757083,-852264381,-650104874,-1895856777,454639140,1059596271,67081517,657418875,556894834,-1077553230,-1077467600,82420049,-285930616,897742231,-284796518,-190707582,-282386820,1238027117,243264706,1238275115,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.common,io.opentelemetry.context,javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.logs"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="238152904,1567388433,-1309966455,-1865204702,-932180666,-2013470288,-2000724021,-1449747519,1542944541,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.common,io.opentelemetry.context"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.metrics"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-1920814721,-1884748663,-1117255982,439303878,888421877,1605648561,-592425558,133724716,739935183,1436205822,797838013,-285731205,2114994336,1882207718,1566900949,-497234719,734702458,1421993798,293871227,-502990360,-347814796,1425996793,1719461067,-226117552,27412360,1479292659,-787408781,1093113768,1270849774,-1883201843,1024314304,1388708795,2109368253,944660766,1191450152,-1836927917,1877130275,1335324152,74234729,-231549966,1855040634,-152064952,-1842689467,1709124616,187438763,-845787523,319714746,1733274557,1920695584,-2015033767,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.common,io.opentelemetry.context,javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.trace"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-449958170,-965940779,-1718685149,-2139076593,1799009614,-1411916179,-376573601,265245508,-2084552603,2583402,1743999185,-1830381851,-857798,-1812315611,2121487902,-2053995233,-1336677278,-1495643943,597251360,-1324432788,-1959890033,-1781849107,-982872338,38883582,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.context,io.opentelemetry.context.propagation,javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.trace.propagation"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="1790148048,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.context"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="354042709,-1678783089,1175559379,-2027734448,-1370800476,869301740,1175993341,84624460,-1936295572,-1721598421,230241073,-1745605243,-311360140,2024596551,79711796,1152281000,1203463414,-654480149,267713813,-349238286,-219616652,783171469,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.context,javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.context.propagation"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="1128423333,8775558,-1291601451,1678506636,1629393594,-242095666,1972943406,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api,io.opentelemetry.api.logs,io.opentelemetry.api.metrics,io.opentelemetry.api.trace,io.opentelemetry.context.propagation,io.opentelemetry.sdk.common,io.opentelemetry.sdk.logs,io.opentelemetry.sdk.metrics,io.opentelemetry.sdk.trace"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="583982342,-413706331,-1852316650,1074924770,1031141707,-1987800112,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.context.propagation,io.opentelemetry.sdk,io.opentelemetry.sdk.autoconfigure.spi,io.opentelemetry.sdk.logs,io.opentelemetry.sdk.logs.export,io.opentelemetry.sdk.metrics,io.opentelemetry.sdk.metrics.export,io.opentelemetry.sdk.resources,io.opentelemetry.sdk.trace,io.opentelemetry.sdk.trace.export,io.opentelemetry.sdk.trace.samplers"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.autoconfigure"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-1441599304,1922291651,354061237,1088362546,572770538,583982342,849328378,220937600,1313139381,-821391716,-2037737691,-593664137,-630737048,39842251,355557528,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.context.propagation,io.opentelemetry.sdk.logs,io.opentelemetry.sdk.logs.export,io.opentelemetry.sdk.metrics,io.opentelemetry.sdk.metrics.export,io.opentelemetry.sdk.resources,io.opentelemetry.sdk.trace,io.opentelemetry.sdk.trace.export,io.opentelemetry.sdk.trace.samplers,javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.autoconfigure.spi"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="1729101654,-1432571033,1683064373,1468329449,2064407577,457543757,673743935,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.sdk.autoconfigure.spi,io.opentelemetry.sdk.logs.export"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.autoconfigure.spi.logs"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-1867978258,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.sdk.autoconfigure.spi,io.opentelemetry.sdk.metrics.export"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.autoconfigure.spi.metrics"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-797117189,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.sdk.autoconfigure.spi,io.opentelemetry.sdk.trace,io.opentelemetry.sdk.trace.export,io.opentelemetry.sdk.trace.samplers"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.autoconfigure.spi.traces"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="1345040768,294968533,2057607172,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.common,javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.common"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="1247710552,-1126680015,65203182,1061663792,1677716443,2033540468,24960903,-606751780,106637055,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.sdk.common,javax.annotation,javax.net.ssl"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.common.export"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="1895597947,944501245,1624016101,-1773774177,1103716371,-1023658699,-595851484,1385680861,543214857,-1378786051,-60595553,1489863182,-316613020,-645701830,-1037669445,1400156272,-2015993759,321371610,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.common,io.opentelemetry.api.logs,io.opentelemetry.api.metrics,io.opentelemetry.api.trace,io.opentelemetry.context,io.opentelemetry.sdk.common,io.opentelemetry.sdk.logs.data,io.opentelemetry.sdk.resources,javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.logs"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="628964379,-1759954625,-1135457854,2063594343,-505782434,1091489041,-1940328243,583982342,-549431204,-1508552801,2128259965,-781191332,-341648298,1537389183,1042943724,-156639904,1396465669,1247619658,745739761,396074948,2086251099,-2091216704,-986693498,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.common,io.opentelemetry.api.logs,io.opentelemetry.api.trace,io.opentelemetry.sdk.common,io.opentelemetry.sdk.resources,javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.logs.data"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="1548334320,2622298,2076098,583459951,-1349998113,419854707,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.metrics,io.opentelemetry.context,io.opentelemetry.sdk.common,io.opentelemetry.sdk.logs,io.opentelemetry.sdk.logs.data"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.logs.export"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-1698218082,1852620823,1743966084,-628313240,671783702,710619697,1888744308,-377722083,-1702581292,280698370,1208924367,1954682828,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.metrics,io.opentelemetry.sdk.common,io.opentelemetry.sdk.metrics.export,io.opentelemetry.sdk.resources,javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.metrics"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="96512457,-1785573694,1895597947,1827096475,-811542251,1254166403,1466534914,-1520797730,-235983872,1687764504,1887675889,-1731290550,-1503979308,-208580409,929079561,-1244960206,1168379822,-1016267987,-1594563172,788321535,-354531521,1242084540,276865524,2035665831,-1682726119,256875042,583982342,-440941976,-759257622,1551729044,-813784826,-465710155,954853345,1492741124,-792335510,170957553,-550344563,-1627828434,-1876464574,1454365977,-80701849,-1518361964,-640928427,-630926490,1720201528,1079714019,1891821421,-357053362,-571177966,149090121,-727801006,317978511,-4407028,-596251284,1805020977,306537120,1459679451,-1116920636,2666181,1889247510,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.common,io.opentelemetry.api.trace,io.opentelemetry.sdk.common,io.opentelemetry.sdk.resources"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.metrics.data"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="398537258,2122698,-292232132,-518596445,-948533143,-809250254,1370807562,-1365346807,-1482027429,1576579107,539771662,3972214,-1053228338,1030325790,1382407578,-892238860,-726953670,-194208651,474509392,1884579956,-1822704381,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.sdk.common,io.opentelemetry.sdk.common.export,io.opentelemetry.sdk.metrics,io.opentelemetry.sdk.metrics.data,io.opentelemetry.sdk.resources"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.metrics.export"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-1031159767,-834595348,479632023,1330526464,-312379055,609895810,1752730291,-668450757,1843257485,1451148526,1785789133,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.common,javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.resources"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-731111701,-276420562,-131108979,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.common,io.opentelemetry.api.metrics,io.opentelemetry.api.trace,io.opentelemetry.context,io.opentelemetry.sdk.common,io.opentelemetry.sdk.resources,io.opentelemetry.sdk.trace.data,io.opentelemetry.sdk.trace.samplers,javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.trace"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-919612870,1355110863,-563275284,1508006416,1323110222,1785979864,583982342,-854842417,1942444038,1098888981,1778719411,170359674,1779105942,-682290556,88758391,1479240839,1763591444,1325595623,-720085096,-1161696029,-2061297041,-1330983902,-927190759,1251686472,-1186404919,1490607359,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.common,io.opentelemetry.api.trace,io.opentelemetry.sdk.common,io.opentelemetry.sdk.resources,javax.annotation"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.trace.data"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="1383578783,1220993274,406057001,-770076959,-1835773610,2034899268,-2043548171,-684372446,1666274007,1586274886,-452055618,1258351332,2121271860,-2053978404,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.metrics,io.opentelemetry.context,io.opentelemetry.sdk.common,io.opentelemetry.sdk.trace,io.opentelemetry.sdk.trace.data"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.trace.export"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-1698218082,1084304238,-561626035,1464757871,1888744308,-394276732,1912715629,534399893,-1511743562,-678629627,2028980459,178001414,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.common,io.opentelemetry.api.trace,io.opentelemetry.context,io.opentelemetry.sdk.trace.data"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.trace.samplers"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-1106138328,919889850,-41171831,892054758,233598655,1675154396,-765470744,-929509117,1633847044,-2122268864,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.sdk.common,io.opentelemetry.sdk.logs.data,io.opentelemetry.sdk.logs.export,io.opentelemetry.sdk.metrics,io.opentelemetry.sdk.metrics.data,io.opentelemetry.sdk.metrics.export,io.opentelemetry.sdk.trace.data,io.opentelemetry.sdk.trace.export"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.exporter.logging"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="433504848,-674150998,189728375,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.metrics,io.opentelemetry.sdk.common,io.opentelemetry.sdk.common.export,io.opentelemetry.sdk.trace.data,io.opentelemetry.sdk.trace.export,javax.annotation,javax.net.ssl"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.exporter.otlp.http.trace"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="926319068,-1910147553,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.metrics,io.opentelemetry.sdk.common,io.opentelemetry.sdk.common.export,io.opentelemetry.sdk.metrics,io.opentelemetry.sdk.metrics.data,io.opentelemetry.sdk.metrics.export,javax.annotation,javax.net.ssl"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.exporter.otlp.http.metrics"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="886946306,-472127687,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.metrics,io.opentelemetry.sdk.common,io.opentelemetry.sdk.common.export,io.opentelemetry.sdk.logs.data,io.opentelemetry.sdk.logs.export,javax.annotation,javax.net.ssl"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.exporter.otlp.http.logs"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-59322171,-2004664554,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.metrics,io.opentelemetry.sdk.common,io.opentelemetry.sdk.common.export,io.opentelemetry.sdk.trace.data,io.opentelemetry.sdk.trace.export,javax.annotation,javax.net.ssl"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.exporter.otlp.trace"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-1150930939,-36744078,1095544521,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.metrics,io.opentelemetry.sdk.common,io.opentelemetry.sdk.common.export,io.opentelemetry.sdk.metrics,io.opentelemetry.sdk.metrics.data,io.opentelemetry.sdk.metrics.export,javax.annotation,javax.net.ssl"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.exporter.otlp.metrics"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-687863865,-1198768360,1779932515,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api.metrics,io.opentelemetry.sdk.common,io.opentelemetry.sdk.common.export,io.opentelemetry.sdk.logs.data,io.opentelemetry.sdk.logs.export,javax.annotation,javax.net.ssl"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.exporter.otlp.logs"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="691709939,-293065745,1731649708,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.internal.shaded.jctools.counters"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.internal.shaded.jctools.maps"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.internal.shaded.jctools.queues"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="1464869568,-2017975677,-503125994,-339319427,-1598661140,-678254552,894647015,-1845111927,-1772914398,-1742248142,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.internal.shaded.jctools.queues"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.internal.shaded.jctools.queues.atomic"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="1956728488,777938982,2571385,901688246,-1980665802,-1283233100,-2082424200,-2082394409,-2082364618,-49714943,-310254768,1488464391,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.internal.shaded.jctools.queues.atomic.unpadded"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.internal.shaded.jctools.queues.unpadded"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.internal.shaded.jctools.util"/>
+      <attribute name="version" value="0.1.0" type="Version"/>
+      <attribute name="bnd.hashes" value="1209654004,2493690,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.bundle">
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.bundle" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+    </capability>
+    <capability namespace="osgi.wiring.host">
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.host" value="org.eclipse.osgi-technology.opentelemetry.repack"/>
+    </capability>
+    <capability namespace="osgi.content">
+      <attribute name="size" value="1413086" type="Long"/>
+      <attribute name="mime" value="application/vnd.osgi.bundle"/>
+      <attribute name="url" value="org.eclipse.osgi-technology.opentelemetry.repack/org.eclipse.osgi-technology.opentelemetry.repack-0.1.0.jar"/>
+      <attribute name="osgi.content" value="48DFAAB4BFCEA483F021AA37E09BBC17C37780E24259EE7969DEC0A2C24F5837"/>
+    </capability>
+    <capability namespace="osgi.serviceloader">
+      <attribute name="osgi.serviceloader" value="io.opentelemetry.sdk.common.export.HttpSenderProvider"/>
+    </capability>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.io)"/>
+      <attribute name="osgi.wiring.package" value="java.io"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang)"/>
+      <attribute name="osgi.wiring.package" value="java.lang"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang.annotation)"/>
+      <attribute name="osgi.wiring.package" value="java.lang.annotation"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang.invoke)"/>
+      <attribute name="osgi.wiring.package" value="java.lang.invoke"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang.ref)"/>
+      <attribute name="osgi.wiring.package" value="java.lang.ref"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang.reflect)"/>
+      <attribute name="osgi.wiring.package" value="java.lang.reflect"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.net)"/>
+      <attribute name="osgi.wiring.package" value="java.net"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.net.http)"/>
+      <attribute name="osgi.wiring.package" value="java.net.http"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.nio)"/>
+      <attribute name="osgi.wiring.package" value="java.nio"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.nio.charset)"/>
+      <attribute name="osgi.wiring.package" value="java.nio.charset"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.security)"/>
+      <attribute name="osgi.wiring.package" value="java.security"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.security.cert)"/>
+      <attribute name="osgi.wiring.package" value="java.security.cert"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.security.spec)"/>
+      <attribute name="osgi.wiring.package" value="java.security.spec"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.text)"/>
+      <attribute name="osgi.wiring.package" value="java.text"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.time)"/>
+      <attribute name="osgi.wiring.package" value="java.time"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.time.format)"/>
+      <attribute name="osgi.wiring.package" value="java.time.format"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.time.temporal)"/>
+      <attribute name="osgi.wiring.package" value="java.time.temporal"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util)"/>
+      <attribute name="osgi.wiring.package" value="java.util"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.concurrent)"/>
+      <attribute name="osgi.wiring.package" value="java.util.concurrent"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.concurrent.atomic)"/>
+      <attribute name="osgi.wiring.package" value="java.util.concurrent.atomic"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.function)"/>
+      <attribute name="osgi.wiring.package" value="java.util.function"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.logging)"/>
+      <attribute name="osgi.wiring.package" value="java.util.logging"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.regex)"/>
+      <attribute name="osgi.wiring.package" value="java.util.regex"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.stream)"/>
+      <attribute name="osgi.wiring.package" value="java.util.stream"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.zip)"/>
+      <attribute name="osgi.wiring.package" value="java.util.zip"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=javax.net.ssl)"/>
+      <attribute name="osgi.wiring.package" value="javax.net.ssl"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=com.fasterxml.jackson.core)"/>
+      <directive name="resolution" value="optional"/>
+      <attribute name="osgi.wiring.package" value="com.fasterxml.jackson.core"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=com.google.common.io)"/>
+      <directive name="resolution" value="optional"/>
+      <attribute name="osgi.wiring.package" value="com.google.common.io"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=javax.annotation)"/>
+      <directive name="resolution" value="optional"/>
+      <attribute name="osgi.wiring.package" value="javax.annotation"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=org.jspecify.annotations)"/>
+      <directive name="resolution" value="optional"/>
+      <attribute name="osgi.wiring.package" value="org.jspecify.annotations"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=sun.misc)"/>
+      <directive name="resolution" value="optional"/>
+      <attribute name="osgi.wiring.package" value="sun.misc"/>
+    </requirement>
+    <requirement namespace="osgi.ee">
+      <directive name="filter" value="(&amp;(osgi.ee=JavaSE)(version=11))"/>
+    </requirement>
+    <requirement namespace="osgi.extender">
+      <directive name="filter" value="(osgi.extender=osgi.serviceloader.processor)"/>
+    </requirement>
+  </resource>
+  <resource>
+    <capability namespace="osgi.identity">
+      <attribute name="license" value="Eclipse Public License - v 2.0;link=&quot;https://www.eclipse.org/legal/epl-2.0/&quot;"/>
+      <attribute name="copyright" value="Copyright (c) Contributors to the Eclipse Foundation."/>
+      <attribute name="osgi.identity" value="org.eclipse.osgi-technology.opentelemetry.integration.scr"/>
+      <attribute name="documentation" value="https://github.com/eclipse-osgi-technology/opentelemetry/org.eclipse.osgi-technology.opentelemetry.integration/org.eclipse.osgi-technology.opentelemetry.integration.scr"/>
+      <attribute name="description" value="Exposes OSGi Declarative Services component state as OpenTelemetry metrics, traces, and logs"/>
+      <attribute name="type" value="osgi.bundle"/>
+      <attribute name="version" value="0.1.0.SNAPSHOT" type="Version"/>
+    </capability>
+    <capability namespace="osgi.wiring.bundle">
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.bundle" value="org.eclipse.osgi-technology.opentelemetry.integration.scr"/>
+    </capability>
+    <capability namespace="osgi.wiring.host">
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.host" value="org.eclipse.osgi-technology.opentelemetry.integration.scr"/>
+    </capability>
+    <capability namespace="osgi.content">
+      <attribute name="size" value="22808" type="Long"/>
+      <attribute name="mime" value="application/vnd.osgi.bundle"/>
+      <attribute name="url" value="org.eclipse.osgi-technology.opentelemetry.integration.scr/org.eclipse.osgi-technology.opentelemetry.integration.scr-0.1.0.jar"/>
+      <attribute name="osgi.content" value="9595D2947638C9F78E3E02C1B63DDC81E0D8328BC0F8BCAC9BD05F6154FAFBE8"/>
+    </capability>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=io.opentelemetry.api)"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=io.opentelemetry.api.common)"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.common"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=io.opentelemetry.api.logs)"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.logs"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=io.opentelemetry.api.metrics)"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.metrics"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=io.opentelemetry.api.trace)"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.trace"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=io.opentelemetry.context)"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.context"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang)"/>
+      <attribute name="osgi.wiring.package" value="java.lang"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang.invoke)"/>
+      <attribute name="osgi.wiring.package" value="java.lang.invoke"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang.runtime)"/>
+      <attribute name="osgi.wiring.package" value="java.lang.runtime"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util)"/>
+      <attribute name="osgi.wiring.package" value="java.util"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.concurrent)"/>
+      <attribute name="osgi.wiring.package" value="java.util.concurrent"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.function)"/>
+      <attribute name="osgi.wiring.package" value="java.util.function"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.logging)"/>
+      <attribute name="osgi.wiring.package" value="java.util.logging"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=org.osgi.framework)(version&gt;=1.10.0)(!(version&gt;=2.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="org.osgi.framework"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=org.osgi.framework.dto)(version&gt;=1.8.0)(!(version&gt;=2.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="org.osgi.framework.dto"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=org.osgi.service.component.runtime)(version&gt;=1.5.0)(!(version&gt;=2.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="org.osgi.service.component.runtime"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=org.osgi.service.component.runtime.dto)(version&gt;=1.5.0)(!(version&gt;=2.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="org.osgi.service.component.runtime.dto"/>
+    </requirement>
+    <requirement namespace="osgi.ee">
+      <directive name="filter" value="(&amp;(osgi.ee=JavaSE)(version=21))"/>
+    </requirement>
+    <requirement namespace="osgi.extender">
+      <directive name="filter" value="(&amp;(osgi.extender=osgi.component)(version&gt;=1.5.0)(!(version&gt;=2.0.0)))"/>
+    </requirement>
+    <requirement namespace="osgi.service">
+      <directive name="filter" value="(objectClass=io.opentelemetry.api.OpenTelemetry)"/>
+      <directive name="effective" value="active"/>
+    </requirement>
+    <requirement namespace="osgi.service">
+      <directive name="filter" value="(objectClass=org.osgi.service.component.runtime.ServiceComponentRuntime)"/>
+      <directive name="effective" value="active"/>
+      <directive name="resolution" value="optional"/>
+      <directive name="cardinality" value="multiple"/>
+    </requirement>
+  </resource>
+  <resource>
+    <capability namespace="osgi.identity">
+      <attribute name="license" value="Eclipse Public License - v 2.0;link=&quot;https://www.eclipse.org/legal/epl-2.0/&quot;"/>
+      <attribute name="copyright" value="Copyright (c) Contributors to the Eclipse Foundation."/>
+      <attribute name="osgi.identity" value="org.eclipse.osgi-technology.opentelemetry.core.sender.logging"/>
+      <attribute name="documentation" value="https://github.com/eclipse-osgi-technology/opentelemetry/org.eclipse.osgi-technology.opentelemetry.core/org.eclipse.osgi-technology.opentelemetry.core.sender.logging"/>
+      <attribute name="description" value="OpenTelemetry logging (stdout) exporter for OSGi"/>
+      <attribute name="type" value="osgi.bundle"/>
+      <attribute name="version" value="0.1.0.SNAPSHOT" type="Version"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.core.sender.logging"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="org.eclipse.osgi.technology.opentelemetry.core.sender.logging.api"/>
+      <attribute name="version" value="0.0.1" type="Version"/>
+      <attribute name="bnd.hashes" value="1581691183,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.bundle">
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.bundle" value="org.eclipse.osgi-technology.opentelemetry.core.sender.logging"/>
+    </capability>
+    <capability namespace="osgi.wiring.host">
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.host" value="org.eclipse.osgi-technology.opentelemetry.core.sender.logging"/>
+    </capability>
+    <capability namespace="osgi.content">
+      <attribute name="size" value="11408" type="Long"/>
+      <attribute name="mime" value="application/vnd.osgi.bundle"/>
+      <attribute name="url" value="org.eclipse.osgi-technology.opentelemetry.core.sender.logging/org.eclipse.osgi-technology.opentelemetry.core.sender.logging-0.1.0.jar"/>
+      <attribute name="osgi.content" value="FD18A65EBFFB2B14A5DC2D0A11691F4494503EE31951D0C9C7A6F0981973324B"/>
+    </capability>
+    <capability namespace="osgi.service">
+      <directive name="uses" value="io.opentelemetry.api"/>
+      <attribute name="objectClass" value="io.opentelemetry.api.OpenTelemetry" type="List&lt;String&gt;"/>
+    </capability>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.api)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.exporter.logging)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.exporter.logging"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.logs)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.logs"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.logs.export)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.logs.export"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.metrics)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.metrics"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.metrics.export)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.metrics.export"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.resources)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.resources"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.trace)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.trace"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.trace.export)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.trace.export"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang)"/>
+      <attribute name="osgi.wiring.package" value="java.lang"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang.annotation)"/>
+      <attribute name="osgi.wiring.package" value="java.lang.annotation"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang.invoke)"/>
+      <attribute name="osgi.wiring.package" value="java.lang.invoke"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.logging)"/>
+      <attribute name="osgi.wiring.package" value="java.util.logging"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=org.eclipse.osgi.technology.opentelemetry.core.commons)(version&gt;=0.0.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="org.eclipse.osgi.technology.opentelemetry.core.commons"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=org.osgi.framework)(version&gt;=1.10.0)(!(version&gt;=2.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="org.osgi.framework"/>
+    </requirement>
+    <requirement namespace="osgi.ee">
+      <directive name="filter" value="(&amp;(osgi.ee=JavaSE)(version=21))"/>
+    </requirement>
+    <requirement namespace="osgi.extender">
+      <directive name="filter" value="(&amp;(osgi.extender=osgi.component)(version&gt;=1.5.0)(!(version&gt;=2.0.0)))"/>
+    </requirement>
+  </resource>
   <resource>
     <capability namespace="osgi.identity">
       <attribute name="license" value="Eclipse Public License 2.0"/>
@@ -208,6 +1050,232 @@
     </requirement>
     <requirement namespace="osgi.service">
       <directive name="filter" value="(objectClass=org.gecko.emf.rest.annotations.AnnotationConverter)"/>
+      <directive name="effective" value="active"/>
+      <directive name="resolution" value="optional"/>
+      <directive name="cardinality" value="multiple"/>
+    </requirement>
+  </resource>
+  <resource>
+    <capability namespace="osgi.identity">
+      <attribute name="license" value="Eclipse Public License - v 2.0;link=&quot;https://www.eclipse.org/legal/epl-2.0/&quot;"/>
+      <attribute name="copyright" value="Copyright (c) Contributors to the Eclipse Foundation."/>
+      <attribute name="osgi.identity" value="org.eclipse.osgi-technology.opentelemetry.core.commons"/>
+      <attribute name="documentation" value="https://github.com/eclipse-osgi-technology/opentelemetry/org.eclipse.osgi-technology.opentelemetry.core/org.eclipse.osgi-technology.opentelemetry.core.commons"/>
+      <attribute name="description" value="Common base classes and API for OpenTelemetry OSGi sender 		modules"/>
+      <attribute name="type" value="osgi.bundle"/>
+      <attribute name="version" value="0.1.0.SNAPSHOT" type="Version"/>
+    </capability>
+    <capability namespace="osgi.wiring.package">
+      <directive name="uses" value="io.opentelemetry.api,io.opentelemetry.api.logs,io.opentelemetry.api.metrics,io.opentelemetry.api.trace,io.opentelemetry.context.propagation,io.opentelemetry.sdk,io.opentelemetry.sdk.resources,org.osgi.framework"/>
+      <attribute name="bundle-symbolic-name" value="org.eclipse.osgi-technology.opentelemetry.core.commons"/>
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.package" value="org.eclipse.osgi.technology.opentelemetry.core.commons"/>
+      <attribute name="version" value="0.0.1" type="Version"/>
+      <attribute name="bnd.hashes" value="392344200,-1923478059" type="List&lt;Long&gt;"/>
+    </capability>
+    <capability namespace="osgi.wiring.bundle">
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.bundle" value="org.eclipse.osgi-technology.opentelemetry.core.commons"/>
+    </capability>
+    <capability namespace="osgi.wiring.host">
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.host" value="org.eclipse.osgi-technology.opentelemetry.core.commons"/>
+    </capability>
+    <capability namespace="osgi.content">
+      <attribute name="size" value="11881" type="Long"/>
+      <attribute name="mime" value="application/vnd.osgi.bundle"/>
+      <attribute name="url" value="org.eclipse.osgi-technology.opentelemetry.core.commons/org.eclipse.osgi-technology.opentelemetry.core.commons-0.1.0.jar"/>
+      <attribute name="osgi.content" value="88FA25405FC12C84C1EEF750305175FE40901BA8E33793C696DF67F2BA9C4029"/>
+    </capability>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.api)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.api.common)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.common"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.api.logs)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.logs"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.api.metrics)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.metrics"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.api.trace)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.trace"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.context.propagation)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.context.propagation"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=io.opentelemetry.sdk.resources)(version&gt;=0.1.0)(!(version&gt;=1.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.sdk.resources"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.io)"/>
+      <attribute name="osgi.wiring.package" value="java.io"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang)"/>
+      <attribute name="osgi.wiring.package" value="java.lang"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang.invoke)"/>
+      <attribute name="osgi.wiring.package" value="java.lang.invoke"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.nio.file)"/>
+      <attribute name="osgi.wiring.package" value="java.nio.file"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.time)"/>
+      <attribute name="osgi.wiring.package" value="java.time"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util)"/>
+      <attribute name="osgi.wiring.package" value="java.util"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.concurrent)"/>
+      <attribute name="osgi.wiring.package" value="java.util.concurrent"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.function)"/>
+      <attribute name="osgi.wiring.package" value="java.util.function"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.logging)"/>
+      <attribute name="osgi.wiring.package" value="java.util.logging"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=org.osgi.framework)(version&gt;=1.10.0)(!(version&gt;=2.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="org.osgi.framework"/>
+    </requirement>
+    <requirement namespace="osgi.ee">
+      <directive name="filter" value="(&amp;(osgi.ee=JavaSE)(version=21))"/>
+    </requirement>
+    <requirement namespace="osgi.extender">
+      <directive name="filter" value="(&amp;(osgi.extender=osgi.component)(version&gt;=1.5.0)(!(version&gt;=2.0.0)))"/>
+    </requirement>
+    <requirement namespace="osgi.service">
+      <directive name="filter" value="(objectClass=io.opentelemetry.api.OpenTelemetry)"/>
+      <directive name="effective" value="active"/>
+      <directive name="resolution" value="optional"/>
+      <directive name="cardinality" value="multiple"/>
+    </requirement>
+  </resource>
+  <resource>
+    <capability namespace="osgi.identity">
+      <attribute name="license" value="Eclipse Public License - v 2.0;link=&quot;https://www.eclipse.org/legal/epl-2.0/&quot;"/>
+      <attribute name="copyright" value="Copyright (c) Contributors to the Eclipse Foundation."/>
+      <attribute name="osgi.identity" value="org.eclipse.osgi-technology.opentelemetry.integration.cm"/>
+      <attribute name="documentation" value="https://github.com/eclipse-osgi-technology/opentelemetry/org.eclipse.osgi-technology.opentelemetry.integration/org.eclipse.osgi-technology.opentelemetry.integration.cm"/>
+      <attribute name="description" value="Bridges OSGi Configuration Admin events and inventory into OpenTelemetry metrics, traces, and logs"/>
+      <attribute name="type" value="osgi.bundle"/>
+      <attribute name="version" value="0.1.0.SNAPSHOT" type="Version"/>
+    </capability>
+    <capability namespace="osgi.wiring.bundle">
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.bundle" value="org.eclipse.osgi-technology.opentelemetry.integration.cm"/>
+    </capability>
+    <capability namespace="osgi.wiring.host">
+      <attribute name="bundle-version" value="0.1.0.SNAPSHOT" type="Version"/>
+      <attribute name="osgi.wiring.host" value="org.eclipse.osgi-technology.opentelemetry.integration.cm"/>
+    </capability>
+    <capability namespace="osgi.content">
+      <attribute name="size" value="18433" type="Long"/>
+      <attribute name="mime" value="application/vnd.osgi.bundle"/>
+      <attribute name="url" value="org.eclipse.osgi-technology.opentelemetry.integration.cm/org.eclipse.osgi-technology.opentelemetry.integration.cm-0.1.0.jar"/>
+      <attribute name="osgi.content" value="DCFA2FC61F1AE3FF47266CDD692238AFA524F65F5B575258071A82FB86FB0381"/>
+    </capability>
+    <capability namespace="osgi.service">
+      <directive name="uses" value="org.osgi.service.cm"/>
+      <attribute name="objectClass" value="org.osgi.service.cm.ConfigurationListener" type="List&lt;String&gt;"/>
+    </capability>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=io.opentelemetry.api)"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=io.opentelemetry.api.common)"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.common"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=io.opentelemetry.api.logs)"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.logs"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=io.opentelemetry.api.metrics)"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.metrics"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=io.opentelemetry.api.trace)"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.api.trace"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=io.opentelemetry.context)"/>
+      <attribute name="osgi.wiring.package" value="io.opentelemetry.context"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.io)"/>
+      <attribute name="osgi.wiring.package" value="java.io"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang)"/>
+      <attribute name="osgi.wiring.package" value="java.lang"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang.invoke)"/>
+      <attribute name="osgi.wiring.package" value="java.lang.invoke"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.lang.runtime)"/>
+      <attribute name="osgi.wiring.package" value="java.lang.runtime"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util)"/>
+      <attribute name="osgi.wiring.package" value="java.util"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.concurrent)"/>
+      <attribute name="osgi.wiring.package" value="java.util.concurrent"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.function)"/>
+      <attribute name="osgi.wiring.package" value="java.util.function"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(osgi.wiring.package=java.util.logging)"/>
+      <attribute name="osgi.wiring.package" value="java.util.logging"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=org.osgi.framework)(version&gt;=1.10.0)(!(version&gt;=2.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="org.osgi.framework"/>
+    </requirement>
+    <requirement namespace="osgi.wiring.package">
+      <directive name="filter" value="(&amp;(osgi.wiring.package=org.osgi.service.cm)(version&gt;=1.6.0)(!(version&gt;=2.0.0)))"/>
+      <attribute name="osgi.wiring.package" value="org.osgi.service.cm"/>
+    </requirement>
+    <requirement namespace="osgi.ee">
+      <directive name="filter" value="(&amp;(osgi.ee=JavaSE)(version=21))"/>
+    </requirement>
+    <requirement namespace="osgi.extender">
+      <directive name="filter" value="(&amp;(osgi.extender=osgi.component)(version&gt;=1.5.0)(!(version&gt;=2.0.0)))"/>
+    </requirement>
+    <requirement namespace="osgi.service">
+      <directive name="filter" value="(objectClass=io.opentelemetry.api.OpenTelemetry)"/>
+      <directive name="effective" value="active"/>
+    </requirement>
+    <requirement namespace="osgi.service">
+      <directive name="filter" value="(objectClass=org.osgi.service.cm.ConfigurationAdmin)"/>
       <directive name="effective" value="active"/>
       <directive name="resolution" value="optional"/>
       <directive name="cardinality" value="multiple"/>
