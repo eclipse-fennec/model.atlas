@@ -6,7 +6,7 @@ Bundle-Description: Serves QVT-O sources over REST (issue #239): a text/x-qvto \
 -library: enableEMF
 
 -buildpath: \
-	jakarta.ws.rs-api;version='2.1.6',\
+	jakarta.ws.rs-api;version=latest,\
 	org.osgi.service.component.annotations,\
 	org.osgi.service.jakartars,\
 	org.osgi.service.component,\
@@ -18,3 +18,8 @@ Bundle-Description: Serves QVT-O sources over REST (issue #239): a text/x-qvto \
 	org.eclipse.fennec.model.atlas.runtime;version=snapshot,\
 	org.osgi.util.promise;version=latest,\
 	io.github.vpelikh.swagger-annotations;version=latest
+
+# Jakarta REST 3.1 (Jersey) or 4.0 (SJRWS): what this bundle uses is in both.
+Import-Package: \
+	jakarta.ws.rs.*;version="[3.1,5)",\
+	*

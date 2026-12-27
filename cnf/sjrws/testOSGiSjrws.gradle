@@ -1,0 +1,30 @@
+// Adds the task testOSGiSjrws to an OSGi test project: the tests of testOSGi with SJRWS instead of
+// Jersey. The launch is the resolved Jersey launch (resolve.test) with the REST stack exchanged, so
+// both stacks are tested with the same other bundles. Local test only, not part of check.
+import aQute.bnd.gradle.TestOSGi
+
+apply from: "${rootDir}/cnf/sjrws/sjrwsLaunch.gradle"
+
+def resolvedLaunch = tasks.named('resolve.test').flatMap { it.outputBndrun }
+def sjrwsBndrun = layout.buildDirectory.file('test-sjrws.bndrun')
+
+def prepare = tasks.register('prepareSjrwsLaunch') {
+	description = 'Writes the launch of testOSGi with SJRWS instead of Jersey.'
+	inputs.files(resolvedLaunch, file("${rootDir}/cnf/sjrws/sjrwsLaunch.gradle"))
+	inputs.property('sjrwsDir', sjrwsDir)
+	outputs.file(sjrwsBndrun)
+	doLast {
+		sjrwsBndrun.get().asFile.text = sjrwsLaunch(resolvedLaunch.get().asFile, file('test.bndrun'))
+	}
+}
+
+tasks.register('testOSGiSjrws', TestOSGi) {
+	description = 'Runs the OSGi tests with SJRWS (Jakarta REST 4, Java 25) instead of Jersey.'
+	group = 'verification'
+	dependsOn tasks.named('jar'), prepare
+	mustRunAfter tasks.named('testOSGi')
+	bndrun = sjrwsBndrun
+	// Gradle does not see a changed workspace bundle in the launch and would skip the tests
+	outputs.upToDateWhen { false }
+	javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+}

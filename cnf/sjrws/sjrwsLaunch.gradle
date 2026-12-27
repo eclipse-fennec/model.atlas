@@ -1,0 +1,35 @@
+// Turns a launch with Jersey into one with SJRWS (Jakarta REST 4, Java 25): ext.sjrwsLaunch(source, base)
+// takes the -runbundles of the file source, exchanges the REST stack and returns the text of a bndrun
+// that inherits everything else from base. Used by testOSGiSjrws.gradle and the runtime project.
+//
+// LOCAL TEST ONLY: the bundles come as files from the SJRWS build on this machine (-PsjrwsDir=...
+// for another place). As files they are exactly these jars, and Jakarta REST 4.0 stays out of the
+// repositories, where the "jakarta.ws.rs-api;version=latest" of the build paths would pick it up.
+def sjrwsDir = providers.gradleProperty('sjrwsDir').getOrElse('/opt/git/osgi-rest-small/local-bundles')
+def restApi = "${System.getProperty('user.home')}/.m2/repository/jakarta/ws/rs/jakarta.ws.rs-api/4.0.0/jakarta.ws.rs-api-4.0.0.jar"
+
+def sjrwsBundle = { String name -> "${sjrwsDir}/org.eclipse.osgitech.sjrws.${name}-0.1.0-SNAPSHOT.jar" }
+def sjrwsStack = ['common', 'server', 'whiteboard', 'server.servlet', 'client', 'client.apache'].collect(sjrwsBundle) + restApi
+
+// what only Jersey needs; org.osgi.service.jakartars does not resolve with Jakarta REST 4, SJRWS exports its packages
+def jerseyOnly = ~/^\s*(org\.eclipse\.osgitech\.rest(\.[\w.]+)?|org\.glassfish\.[\w.\-]+|javassist|jakarta\.ws\.rs-api|org\.osgi\.service\.jakartars|org\.eclipse\.fennec\.model\.atlas\.rest\.filter\.jersey);version=.*/
+def codecRest = ~/^\s*org\.eclipse\.fennec\.codec\.rest;version=.*/
+
+ext.sjrwsDir = sjrwsDir
+ext.sjrwsLaunch = { File source, File base ->
+	def lines = source.readLines()
+	int start = lines.findIndexOf { it.startsWith('-runbundles:') }
+	int end = start
+	while (lines[end].endsWith('\\')) {
+		end++
+	}
+	// a bundle may stand on the line of the instruction itself
+	def bundles = ([lines[start] - '-runbundles:'] + (end > start ? lines[(start + 1)..end] : []))
+		.collect { it.replaceAll(/,?\\?\s*$/, '').trim() }.findAll { it }
+	def stack = sjrwsStack + (bundles.any { it ==~ codecRest } ? [sjrwsBundle('codec')] : [])
+	stack.each { if (!file(it).isFile()) throw new GradleException("SJRWS launch: ${it} is missing") }
+	def kept = bundles.findAll { !(it ==~ jerseyOnly) && !(it ==~ codecRest) }
+	// "~": what stands here wins over the included file
+	return "-include=\"~${base.absolutePath}\"\n-runee: JavaSE-25\n-runbundles: \\\n" +
+		(stack.collect { "\t${it};version=file" } + kept.collect { "\t${it}" }).join(',\\\n') + '\n'
+}

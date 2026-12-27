@@ -10,6 +10,11 @@ Test-Cases: ${classes;HIERARCHY_INDIRECTLY_ANNOTATED;org.junit.platform.commons.
 	enableOSGi-Test,\
 	enableEMF
 
+# Jakarta REST 3.1 (Jersey) or 4.0 (SJRWS): what this bundle uses is in both.
+Import-Package: \
+	jakarta.ws.rs.*;version="[3.1,5)",\
+	*
+
 # Compile-time: the OSGi front-end + api (for AtlasProperties), ConfigAdmin + the
 # osgi-test ConfigurationExtension, and the OSGified Testcontainers (daanse), as in the
 # other test bundles. EMF (EPackage/ResourceSet/ResourceSetFactory/EPackageConfigurator)

@@ -17,3 +17,8 @@ Bundle-Description: Serves a registered EPackage - or one of its classifiers - a
 # Unit tests only.
 -testpath: \
 	junit-jupiter-api
+
+# Jakarta REST 3.1 (Jersey) or 4.0 (SJRWS): what this bundle uses is in both.
+Import-Package: \
+	jakarta.ws.rs.*;version="[3.1,5)",\
+	*

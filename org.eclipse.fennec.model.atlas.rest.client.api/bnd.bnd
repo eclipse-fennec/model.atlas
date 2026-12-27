@@ -5,6 +5,11 @@ Bundle-Description: Model Atlas REST client — public API. \
  Shared contract for both the plain-Java and the OSGi client implementations; \
  intentionally free of OSGi runtime dependencies (DS / framework / ConfigAdmin).
 
+# Jakarta REST 3.1 (Jersey) or 4.0 (SJRWS): what this bundle uses is in both.
+Import-Package: \
+	jakarta.ws.rs.*;version="[3.1,5)",\
+	*
+
 -buildpath: \
 	org.osgi.annotation.versioning,\
 	org.osgi.annotation.bundle,\

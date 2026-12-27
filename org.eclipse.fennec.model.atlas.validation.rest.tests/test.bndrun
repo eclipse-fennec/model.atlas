@@ -19,6 +19,7 @@
 	bnd.identity;id='org.apache.felix.gogo.command',\
 	bnd.identity;id='org.apache.felix.gogo.shell',\
 	bnd.identity;id='org.eclipse.fennec.model.atlas.rest.filter',\
+	bnd.identity;id='org.eclipse.fennec.model.atlas.rest.filter.jersey',\
 	bnd.identity;id='org.eclipse.fennec.emf.osgi.component',\
 	bnd.identity;id='org.eclipse.fennec.codec',\
 	bnd.identity;id='org.eclipse.fennec.codec.metadata',\
@@ -93,6 +94,7 @@
 	org.eclipse.fennec.model.atlas.readable.scope.collector;version=snapshot,\
 	org.eclipse.fennec.model.atlas.rest.common;version=snapshot,\
 	org.eclipse.fennec.model.atlas.rest.filter;version=snapshot,\
+	org.eclipse.fennec.model.atlas.rest.filter.jersey;version=snapshot,\
 	org.eclipse.fennec.model.atlas.scope.api;version=snapshot,\
 	org.eclipse.fennec.model.atlas.tests.common;version=snapshot,\
 	org.eclipse.fennec.model.atlas.validation;version=snapshot,\

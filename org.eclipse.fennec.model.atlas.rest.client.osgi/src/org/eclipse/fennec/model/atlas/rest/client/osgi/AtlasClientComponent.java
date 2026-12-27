@@ -46,6 +46,7 @@ import org.osgi.service.component.annotations.Reference;
 import org.osgi.service.component.annotations.ReferencePolicyOption;
 import org.osgi.service.component.annotations.ReferencePolicy;
 import org.osgi.service.component.annotations.ReferenceCardinality;
+import org.osgi.service.component.annotations.ReferenceScope;
 import org.osgi.service.metatype.annotations.Designate;
 
 import jakarta.ws.rs.client.ClientBuilder;
@@ -71,6 +72,8 @@ import jakarta.ws.rs.client.ClientBuilder;
  * Whiteboard), so the runtime's HTTP client and registered providers apply while
  * the P2-10 auth/timeout wiring is reused. The {@code ClientBuilder} reference is
  * mandatory: with no Whiteboard present the component does not activate (fail-fast).
+ * It is prototype-scoped, so every configuration gets a builder of its own; a shared one
+ * would carry the authentication filter of one Atlas into the client of another.
  * <p>
  * P3-3: it also owns a {@link RemoteEPackagePublisher} (bound to the bundle's
  * {@link BundleContext}) that publishes fetched EPackages as OSGi services and is
@@ -192,7 +195,7 @@ public class AtlasClientComponent {
 
 	@Activate
 	public AtlasClientComponent(@Reference ModelAtlasClientFactory clientFactory,
-			@Reference ClientBuilder clientBuilder,
+			@Reference(scope = ReferenceScope.PROTOTYPE_REQUIRED) ClientBuilder clientBuilder,
 			@Reference(target = DEFAULT_FRAMEWORK_REGISTRY_TARGET) EPackage.Registry frameworkRegistry,
 			@Reference ConfigurationAdmin configurationAdmin,
 			BundleContext bundleContext, AtlasClientConfig config) {

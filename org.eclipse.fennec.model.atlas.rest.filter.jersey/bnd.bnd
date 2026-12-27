@@ -1,0 +1,12 @@
+Bundle-Name: Model Atlas - REST Filter, Jersey part
+Bundle-Description: Answers the WebApplicationException inside an HK2 MultiException with its own \
+ response. Only for runtimes with Jersey; the scoped-resource-set filter itself is \
+ org.eclipse.fennec.model.atlas.rest.filter.
+
+-buildpath: \
+	jakarta.ws.rs-api;version=latest,\
+	org.osgi.service.component.annotations;version=latest,\
+	org.osgi.service.jakartars;version=latest,\
+	org.glassfish.hk2.api;version=latest
+
+Private-Package: org.eclipse.fennec.model.atlas.rest.filter.jersey

@@ -15,6 +15,7 @@ package org.eclipse.fennec.model.atlas.rest.application.resource.openapi;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -23,10 +24,17 @@ import java.util.Set;
 import org.eclipse.fennec.model.atlas.mediatypes.api.SupportedMediatype;
 import org.eclipse.fennec.model.atlas.wf.workflowapi.Scope;
 import org.eclipse.fennec.model.atlas.workflow.ScopeServiceCollector;
+import org.osgi.framework.BundleContext;
+import org.osgi.framework.InvalidSyntaxException;
+import org.osgi.framework.ServiceObjects;
+import org.osgi.framework.ServiceReference;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 import org.osgi.service.component.annotations.ServiceScope;
+import org.osgi.service.jakartars.runtime.JakartarsServiceRuntime;
+import org.osgi.service.jakartars.runtime.dto.ResourceDTO;
+import org.osgi.service.jakartars.whiteboard.propertytypes.JakartarsName;
 import org.osgi.service.jakartars.whiteboard.propertytypes.JakartarsResource;
 
 import io.swagger.v3.core.util.Json;
@@ -56,6 +64,7 @@ import jakarta.ws.rs.core.UriInfo;
 @Path("/openapi.{type:json|yaml}")
 @Component(name = OpenApiResource.COMPONENT_NAME, service = OpenApiResource.class, scope = ServiceScope.PROTOTYPE)
 @JakartarsResource
+@JakartarsName(OpenApiResource.COMPONENT_NAME)
 public class OpenApiResource extends BaseOpenApiResource {
 
     /** OPEN_API_RESOURCE */
@@ -70,13 +79,19 @@ public class OpenApiResource extends BaseOpenApiResource {
     @Reference
     ScopeServiceCollector scopeCollector;
 
+    @Reference
+    JakartarsServiceRuntime serviceRuntime;
+
+    private final BundleContext bundleContext;
+
     private final List<String> supportedMediaTypes;
     
     /** {@code application/yaml}, which {@link MediaType} has no constant for. */
 	static final String YAML = "application/yaml";
 
     @Activate
-    public OpenApiResource(@Reference SupportedMediatype types) {
+    public OpenApiResource(@Reference SupportedMediatype types, BundleContext bundleContext) {
+        this.bundleContext = bundleContext;
         supportedMediaTypes = types.getSupportedMediaTypes();
     }
 
@@ -87,6 +102,11 @@ public class OpenApiResource extends BaseOpenApiResource {
             throws Exception {
 
         SwaggerConfiguration openApiConfig = new SwaggerConfiguration().prettyPrint(true);
+        if (app.getClass() == Application.class) {
+            // Nothing to resolve, and swagger's search for an @ApplicationPath fails on the plain class.
+            openApiConfig.setSkipResolveAppPath(Boolean.TRUE);
+        }
+        Set<Class<?>> resourceClasses = resourceClasses();
 
         String ctxId = app.getClass().getCanonicalName().concat("#")
                 .concat(String.valueOf(System.identityHashCode(app)));
@@ -103,7 +123,7 @@ public class OpenApiResource extends BaseOpenApiResource {
 
             @Override
             public Set<Class<?>> classes() {
-                return app.getClasses();
+                return resourceClasses;
             }
 
             @Override
@@ -147,6 +167,39 @@ public class OpenApiResource extends BaseOpenApiResource {
                 .concat(String.valueOf(System.identityHashCode(app)));
 
         return Response.ok(ctxId).build();
+    }
+
+    /**
+     * The resource classes to describe. Jersey hands out an {@link Application} that lists
+     * every resource of the whiteboard. The specification does not ask for that, and SJRWS
+     * injects the default application as it is, without classes; then the resources come
+     * from the runtime of the whiteboard.
+     *
+     * @return the classes of the resources served by the default application
+     */
+    private Set<Class<?>> resourceClasses() throws InvalidSyntaxException {
+        Set<Class<?>> classes = app.getClasses();
+        if (!classes.isEmpty()) {
+            return classes;
+        }
+        Set<Class<?>> served = new LinkedHashSet<>();
+        for (ResourceDTO resource : serviceRuntime.getRuntimeDTO().defaultApplication.resourceDTOs) {
+            ServiceReference<?>[] references = bundleContext.getAllServiceReferences(null,
+                    "(service.id=" + resource.serviceId + ")");
+            if (references != null) {
+                addServiceClass(references[0], served);
+            }
+        }
+        return served;
+    }
+
+    private <S> void addServiceClass(ServiceReference<S> reference, Set<Class<?>> classes) {
+        ServiceObjects<S> objects = bundleContext.getServiceObjects(reference);
+        S service = objects == null ? null : objects.getService();
+        if (service != null) {
+            classes.add(service.getClass());
+            objects.ungetService(service);
+        }
     }
 
     /**

@@ -48,6 +48,7 @@ import org.osgi.test.common.annotation.InjectBundleContext;
 import org.osgi.test.common.annotation.InjectService;
 import org.osgi.test.common.annotation.Property;
 import org.osgi.test.common.annotation.config.InjectConfiguration;
+import org.osgi.test.common.annotation.config.WithConfiguration;
 import org.osgi.test.common.annotation.config.WithFactoryConfiguration;
 import org.osgi.test.common.service.ServiceAware;
 import org.osgi.test.junit5.cm.ConfigurationExtension;
@@ -135,6 +136,10 @@ public class DecodedPackageIdentityIT {
 	@WithFactoryConfiguration(factoryPid = "JakartarsServletWhiteboardRuntimeComponent", name = "identityAtlasRest", location = "?", properties = {
 			@Property(key = "jersey.jakartars.whiteboard.name", value = "Identity Atlas REST"),
 			@Property(key = "jersey.context.path", value = "rest"),
+			@Property(key = "osgi.http.whiteboard.target", value = "(id=identityAtlasHttp)") })
+	// The same whiteboard for a launch with SJRWS instead of Jersey; each stack ignores the other's PID.
+	@WithConfiguration(pid = "org.eclipse.osgitech.sjrws.whiteboard", location = "?", properties = {
+			@Property(key = "sjrws.context.path", value = "rest"),
 			@Property(key = "osgi.http.whiteboard.target", value = "(id=identityAtlasHttp)") })
 	@Retention(RetentionPolicy.RUNTIME)
 	@interface FakeAtlasWhiteboard {

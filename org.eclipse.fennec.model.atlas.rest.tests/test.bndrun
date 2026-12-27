@@ -35,6 +35,7 @@
 	bnd.identity;id='org.apache.felix.gogo.shell',\
 	bnd.identity;id='org.eclipse.fennec.codec.jsonschema',\
 	bnd.identity;id='org.eclipse.fennec.model.atlas.rest.filter',\
+	bnd.identity;id='org.eclipse.fennec.model.atlas.rest.filter.jersey',\
 	bnd.identity;id='org.eclipse.fennec.codec.rest'
 
 # Ensure clean environment
@@ -131,6 +132,7 @@
 	org.eclipse.fennec.model.atlas.rest.common;version=snapshot,\
 	org.eclipse.fennec.model.atlas.rest.ecore.xmi;version=snapshot,\
 	org.eclipse.fennec.model.atlas.rest.filter;version=snapshot,\
+	org.eclipse.fennec.model.atlas.rest.filter.jersey;version=snapshot,\
 	org.eclipse.fennec.model.atlas.rest.jsonschema;version=snapshot,\
 	org.eclipse.fennec.model.atlas.rest.model;version=snapshot,\
 	org.eclipse.fennec.model.atlas.rest.tests;version=snapshot,\

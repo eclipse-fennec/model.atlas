@@ -7,6 +7,15 @@
 		"jersey.context.path": "rest",
 		"osgi.http.whiteboard.target": "(id=atlasHttp)"
 	},
+	// The same whiteboard for a runtime with SJRWS instead of Jersey; each stack ignores the other's
+	// PID. Its default limit for a request body is 1 MiB, too small for uploading models.
+	"org.eclipse.osgitech.sjrws.whiteboard": {
+		"sjrws.context.path": "rest",
+		"sjrws.max.entity.size:Long": 67108864,
+		"sjrws.max.requests:Integer": 256,
+		"sjrws.max.suspended:Integer": 1024,
+		"osgi.http.whiteboard.target": "(id=atlasHttp)"
+	},
 	// Only the ids of HealthCheckExecutorServletConfiguration (healthcheck.core 2.3.0) are
 	// read here; anything else is silently ignored. The servlet is NOT a whiteboard servlet:
 	// it registers its own Servlet services from servletContextName and servletPath, so

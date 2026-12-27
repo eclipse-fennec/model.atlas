@@ -1,0 +1,29 @@
+import aQute.bnd.gradle.Export
+
+apply from: "${rootDir}/cnf/sjrws/sjrwsLaunch.gradle"
+
+// The runtime of the docker image modelatlas_file with SJRWS (Jakarta REST 4, Java 25) instead of
+// Jersey, as an executable jar beside the one with Jersey. Local test only, see sjrwsLaunch.gradle.
+//   ./gradlew :org.eclipse.fennec.model.atlas.runtime:exportSjrws
+//   -> generated/distributions/executable/modelatlas.runtime_docker_file_sjrws.jar
+def sjrwsBndrun = layout.buildDirectory.file('modelatlas.runtime_docker_file_sjrws.bndrun')
+
+def prepare = tasks.register('prepareSjrwsLaunch') {
+	description = 'Writes the launch of the docker runtime with SJRWS instead of Jersey.'
+	inputs.files(fileTree(projectDir) { include '*.bndrun' }, file("${rootDir}/cnf/sjrws/sjrwsLaunch.gradle"))
+	inputs.property('sjrwsDir', sjrwsDir)
+	outputs.file(sjrwsBndrun)
+	doLast {
+		// modelatlas.runtime_docker_file includes modelatlas.runtime_docker, which has the -runbundles
+		sjrwsBndrun.get().asFile.text = sjrwsLaunch(file('modelatlas.runtime_docker.bndrun'), file('modelatlas.runtime_docker_file.bndrun'))
+	}
+}
+
+tasks.register('exportSjrws', Export) {
+	description = 'Exports the docker runtime with SJRWS instead of Jersey as an executable jar.'
+	group = 'export'
+	dependsOn prepare
+	bndrun = sjrwsBndrun
+	// Gradle does not see a changed workspace bundle in the launch and would keep the old jar
+	outputs.upToDateWhen { false }
+}

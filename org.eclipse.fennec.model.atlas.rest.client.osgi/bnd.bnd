@@ -25,9 +25,11 @@ Bundle-Description: OSGi DS front-end for the Model Atlas client. P3-1: a Config
 	junit-jupiter-api,\
 	org.eclipse.fennec.model.atlas.rest.client.api
 
+# Jakarta REST 3.1 (Jersey) or 4.0 (SJRWS): what this bundle uses is in both.
 # The metadata layer is optional at runtime (#277): a deployment without it resolves and behaves
 # exactly as before, the bridge simply registers nothing.
 Import-Package: \
+	jakarta.ws.rs.*;version="[3.1,5)",\
 	org.eclipse.fennec.emf.osgi.metadata;resolution:=optional,\
 	org.eclipse.fennec.emf.osgi.model.metadata;resolution:=optional,\
 	*

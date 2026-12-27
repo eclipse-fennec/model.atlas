@@ -5,3 +5,8 @@
 	jakarta.ws.rs-api,\
 	org.eclipse.fennec.model.atlas.rest.common;version=snapshot,\
 	jakarta.inject.jakarta.inject-api
+
+# Jakarta REST 3.1 (Jersey) or 4.0 (SJRWS): what this bundle uses is in both.
+Import-Package: \
+	jakarta.ws.rs.*;version="[3.1,5)",\
+	*

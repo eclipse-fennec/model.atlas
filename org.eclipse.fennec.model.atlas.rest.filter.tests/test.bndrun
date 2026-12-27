@@ -20,6 +20,7 @@
 
 -runrequires: \
 	bnd.identity;id='org.eclipse.fennec.model.atlas.rest.filter',\
+	bnd.identity;id='org.eclipse.fennec.model.atlas.rest.filter.jersey',\
 	bnd.identity;id='org.eclipse.fennec.model.atlas.rest.filter.tests',\
 	bnd.identity;id='org.eclipse.fennec.emf.osgi.component',\
 	bnd.identity;id='org.eclipse.fennec.emf.osgi.component.minimal',\
@@ -87,6 +88,7 @@
 	org.eclipse.fennec.model.atlas.mediatypes.api;version=snapshot,\
 	org.eclipse.fennec.model.atlas.mediatypes.impl;version=snapshot,\
 	org.eclipse.fennec.model.atlas.rest.filter;version=snapshot,\
+	org.eclipse.fennec.model.atlas.rest.filter.jersey;version=snapshot,\
 	org.eclipse.fennec.model.atlas.rest.filter.tests;version=snapshot,\
 	org.eclipse.fennec.model.atlas.scope.api;version=snapshot,\
 	org.eclipse.fennec.model.atlas.workflow;version=snapshot,\

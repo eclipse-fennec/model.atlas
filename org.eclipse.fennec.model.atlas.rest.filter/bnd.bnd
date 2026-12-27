@@ -9,12 +9,11 @@
 	org.eclipse.fennec.model.atlas.rest.common,\
 	org.osgi.service.cdi,\
 	org.osgi.service.component,\
-	org.glassfish.hk2.api,\
 	org.eclipse.fennec.model.atlas.scope.api;version=snapshot
 
 # Declares this bundle as the implementation of the Model Atlas
 # scoped-resource-set filter feature (ScopedResourceSetProvider +
-# ModelAtlasRequestFilter + HK2MultiExceptionMapper). Consumers
+# ModelAtlasRequestFilter). Consumers
 # (e.g. rest.application) pin the production filter via the
 # matching Require-Capability so the resolver cannot substitute a
 # test bundle that does not declare this capability.
@@ -32,3 +31,8 @@ Provide-Capability: \
 	org.eclipse.fennec.model.atlas.management;version=snapshot,\
 	org.osgi.util.promise;version=latest,\
 	org.osgi.util.function;version=latest
+
+# Jakarta REST 3.1 (Jersey) or 4.0 (SJRWS): what this bundle uses is in both.
+Import-Package: \
+	jakarta.ws.rs.*;version="[3.1,5)",\
+	*

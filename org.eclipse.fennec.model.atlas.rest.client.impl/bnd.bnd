@@ -9,6 +9,11 @@ Bundle-Description: Plain-Java implementation of the Model Atlas client API: \
 # front-end (Phase 3): WhiteboardJakartaRsClientProvider extends it to source the
 # ClientBuilder from the Whiteboard. Everything else stays Private-Package.
 
+# Jakarta REST 3.1 (Jersey) or 4.0 (SJRWS): what this bundle uses is in both.
+Import-Package: \
+	jakarta.ws.rs.*;version="[3.1,5)",\
+	*
+
 -buildpath: \
 	org.eclipse.fennec.model.atlas.rest.client.api;version=snapshot,\
 	jakarta.ws.rs-api;version=latest,\

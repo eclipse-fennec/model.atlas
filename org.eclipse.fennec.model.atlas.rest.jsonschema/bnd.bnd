@@ -1,9 +1,14 @@
 -library: enableEMF
 
 -buildpath: \
-	jakarta.ws.rs-api;version='2.1.6',\
+	jakarta.ws.rs-api;version=latest,\
 	org.osgi.service.component.annotations,\
 	org.osgi.service.jakartars,\
 	org.osgi.service.component,\
 	org.eclipse.fennec.codec.jsonschema;version=latest,\
-	org.eclipse.fennec.model.atlas.rest.common;version=snapshot,\
+	org.eclipse.fennec.model.atlas.rest.common;version=snapshot
+
+# Jakarta REST 3.1 (Jersey) or 4.0 (SJRWS): what this bundle uses is in both.
+Import-Package: \
+	jakarta.ws.rs.*;version="[3.1,5)",\
+	*
