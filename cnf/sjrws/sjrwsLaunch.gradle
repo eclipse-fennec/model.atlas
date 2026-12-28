@@ -8,7 +8,7 @@
 def sjrwsDir = providers.gradleProperty('sjrwsDir').getOrElse('/opt/git/osgi-rest-small/local-bundles')
 def restApi = "${System.getProperty('user.home')}/.m2/repository/jakarta/ws/rs/jakarta.ws.rs-api/4.0.0/jakarta.ws.rs-api-4.0.0.jar"
 
-def sjrwsBundle = { String name -> "${sjrwsDir}/org.eclipse.osgitech.sjrws.${name}-0.1.0-SNAPSHOT.jar" }
+def sjrwsBundle = { String name -> "${sjrwsDir}/org.gecko.sjrws.${name}-0.1.0-SNAPSHOT.jar" }
 def sjrwsStack = ['common', 'server', 'whiteboard', 'server.servlet', 'client', 'client.apache'].collect(sjrwsBundle) + restApi
 
 // what only Jersey needs; org.osgi.service.jakartars does not resolve with Jakarta REST 4, SJRWS exports its packages

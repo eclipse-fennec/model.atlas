@@ -122,7 +122,7 @@ public class PercentEncodedObjectIdIT {
 			@Property(key = "jersey.context.path", value = "rest"),
 			@Property(key = "osgi.http.whiteboard.target", value = "(id=fakeAtlasHttp)") })
 	// The same whiteboard for a launch with SJRWS instead of Jersey; each stack ignores the other's PID.
-	@WithConfiguration(pid = "org.eclipse.osgitech.sjrws.whiteboard", location = "?", properties = {
+	@WithConfiguration(pid = "org.gecko.sjrws.whiteboard", location = "?", properties = {
 			@Property(key = "sjrws.context.path", value = "rest"),
 			@Property(key = "osgi.http.whiteboard.target", value = "(id=fakeAtlasHttp)") })
 	@Retention(RetentionPolicy.RUNTIME)

@@ -9,7 +9,7 @@
 	},
 	// The same whiteboard for a runtime with SJRWS instead of Jersey; each stack ignores the other's
 	// PID. Its default limit for a request body is 1 MiB, too small for uploading models.
-	"org.eclipse.osgitech.sjrws.whiteboard": {
+	"org.gecko.sjrws.whiteboard": {
 		"sjrws.context.path": "rest",
 		"sjrws.max.entity.size:Long": 67108864,
 		"sjrws.max.requests:Integer": 256,

@@ -15,7 +15,7 @@
     "osgi.http.whiteboard.target": "(id=testHttp)"
   },
   // The same whiteboard for a launch with SJRWS instead of Jersey; each stack ignores the other's PID.
-  "org.eclipse.osgitech.sjrws.whiteboard": {
+  "org.gecko.sjrws.whiteboard": {
     "sjrws.context.path": "rest",
     "name": "modelatlas-test",
     "osgi.http.whiteboard.target": "(id=testHttp)"
